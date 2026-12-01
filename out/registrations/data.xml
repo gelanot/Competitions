@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='utf-8'?>
+<registrations>
+    <registration>
+        <registration_id>1</registration_id>
+        <competition>
+            <competition_id>1</competition_id>
+            <name>Кубок города по бегу</name>
+            <event_date>2026-05-10</event_date>
+            <sport>
+                <sport_id>1</sport_id>
+                <name>Бег 100 м</name>
+            </sport>
+        </competition>
+        <participant>
+            <participant_id>1</participant_id>
+            <full_name>Петров Алексей</full_name>
+            <category>Взрослые</category>
+            <team>
+                <team_id>1</team_id>
+                <name>Волга</name>
+                <city>Нижний Новгород</city>
+            </team>
+        </participant>
+        <start_number>11</start_number>
+    </registration>
+    <registration>
+        <registration_id>2</registration_id>
+        <competition>
+            <competition_id>1</competition_id>
+            <name>Кубок города по бегу</name>
+            <event_date>2026-05-10</event_date>
+            <sport>
+                <sport_id>1</sport_id>
+                <name>Бег 100 м</name>
+            </sport>
+        </competition>
+        <participant>
+            <participant_id>2</participant_id>
+            <full_name>Сидорова Мария</full_name>
+            <category>Юниоры</category>
+            <team>
+                <team_id>2</team_id>
+                <name>Динамо</name>
+                <city>Москва</city>
+            </team>
+        </participant>
+        <start_number>12</start_number>
+    </registration>
+    <registration>
+        <registration_id>3</registration_id>
+        <competition>
+            <competition_id>1</competition_id>
+            <name>Кубок города по бегу</name>
+            <event_date>2026-05-10</event_date>
+            <sport>
+                <sport_id>1</sport_id>
+                <name>Бег 100 м</name>
+            </sport>
+        </competition>
+        <participant>
+            <participant_id>3</participant_id>
+            <full_name>Орлов Николай</full_name>
+            <category>Взрослые</category>
+            <team>
+                <team_id>3</team_id>
+                <name>Звезда</name>
+                <city>Казань</city>
+            </team>
+        </participant>
+        <start_number>13</start_number>
+    </registration>
+    <registration>
+        <registration_id>4</registration_id>
+        <competition>
+            <competition_id>2</competition_id>
+            <name>Открытое первенство по плаванию</name>
+            <event_date>2026-06-15</event_date>
+            <sport>
+                <sport_id>2</sport_id>
+                <name>Плавание 100 м</name>
+            </sport>
+        </competition>
+        <participant>
+            <participant_id>2</participant_id>
+            <full_name>Сидорова Мария</full_name>
+            <category>Юниоры</category>
+            <team>
+                <team_id>2</team_id>
+                <name>Динамо</name>
+                <city>Москва</city>
+            </team>
+        </participant>
+        <start_number>21</start_number>
+    </registration>
+    <registration>
+        <registration_id>5</registration_id>
+        <competition>
+            <competition_id>2</competition_id>
+            <name>Открытое первенство по плаванию</name>
+            <event_date>2026-06-15</event_date>
+            <sport>
+                <sport_id>2</sport_id>
+                <name>Плавание 100 м</name>
+            </sport>
+        </competition>
+        <participant>
+            <participant_id>4</participant_id>
+            <full_name>Фёдорова Екатерина</full_name>
+            <category>Юниоры</category>
+            <team>
+                <team_id>1</team_id>
+                <name>Волга</name>
+                <city>Нижний Новгород</city>
+            </team>
+        </participant>
+        <start_number>22</start_number>
+    </registration>
+    <registration>
+        <registration_id>6</registration_id>
+        <competition>
+            <competition_id>3</competition_id>
+            <name>Шахматный турнир</name>
+            <event_date>2026-09-20</event_date>
+            <sport>
+                <sport_id>3</sport_id>
+                <name>Шахматы</name>
+            </sport>
+        </competition>
+        <participant>
+            <participant_id>1</participant_id>
+            <full_name>Петров Алексей</full_name>
+            <category>Взрослые</category>
+            <team>
+                <team_id>1</team_id>
+                <name>Волга</name>
+                <city>Нижний Новгород</city>
+            </team>
+        </participant>
+        <start_number>31</start_number>
+    </registration>
+    <registration>
+        <registration_id>7</registration_id>
+        <competition>
+            <competition_id>3</competition_id>
+            <name>Шахматный турнир</name>
+            <event_date>2026-09-20</event_date>
+            <sport>
+                <sport_id>3</sport_id>
+                <name>Шахматы</name>
+            </sport>
+        </competition>
+        <participant>
+            <participant_id>3</participant_id>
+            <full_name>Орлов Николай</full_name>
+            <category>Взрослые</category>
+            <team>
+                <team_id>3</team_id>
+                <name>Звезда</name>
+                <city>Казань</city>
+            </team>
+        </participant>
+        <start_number>32</start_number>
+    </registration>
+    <registration>
+        <registration_id>8</registration_id>
+        <competition>
+            <competition_id>3</competition_id>
+            <name>Шахматный турнир</name>
+            <event_date>2026-09-20</event_date>
+            <sport>
+                <sport_id>3</sport_id>
+                <name>Шахматы</name>
+            </sport>
+        </competition>
+        <participant>
+            <participant_id>4</participant_id>
+            <full_name>Фёдорова Екатерина</full_name>
+            <category>Юниоры</category>
+            <team>
+                <team_id>1</team_id>
+                <name>Волга</name>
+                <city>Нижний Новгород</city>
+            </team>
+        </participant>
+        <start_number>33</start_number>
+    </registration>
+</registrations>
