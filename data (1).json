@@ -1,0 +1,187 @@
+[
+  {
+    "id": 1,
+    "name": "Кубок города по бегу",
+    "event_date": "2026-05-10",
+    "sport": {
+      "id": 1,
+      "name": "Бег 100 м"
+    },
+    "registrations": [
+      {
+        "id": 1,
+        "start_number": 11,
+        "participant": {
+          "id": 1,
+          "full_name": "Петров Алексей",
+          "category": "Взрослые",
+          "team": {
+            "name": "Волга",
+            "city": "Нижний Новгород"
+          }
+        },
+        "result": {
+          "time_seconds": 12.8,
+          "points": null,
+          "place": 2,
+          "judge": "Смирнова Анна Олеговна"
+        }
+      },
+      {
+        "id": 2,
+        "start_number": 12,
+        "participant": {
+          "id": 2,
+          "full_name": "Сидорова Мария",
+          "category": "Юниоры",
+          "team": {
+            "name": "Динамо",
+            "city": "Москва"
+          }
+        },
+        "result": {
+          "time_seconds": 12.3,
+          "points": null,
+          "place": 1,
+          "judge": "Смирнова Анна Олеговна"
+        }
+      },
+      {
+        "id": 3,
+        "start_number": 13,
+        "participant": {
+          "id": 3,
+          "full_name": "Орлов Николай",
+          "category": "Взрослые",
+          "team": {
+            "name": "Звезда",
+            "city": "Казань"
+          }
+        },
+        "result": {
+          "time_seconds": 13.1,
+          "points": null,
+          "place": 3,
+          "judge": "Смирнова Анна Олеговна"
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Открытое первенство по плаванию",
+    "event_date": "2026-06-15",
+    "sport": {
+      "id": 2,
+      "name": "Плавание 100 м"
+    },
+    "registrations": [
+      {
+        "id": 4,
+        "start_number": 21,
+        "participant": {
+          "id": 2,
+          "full_name": "Сидорова Мария",
+          "category": "Юниоры",
+          "team": {
+            "name": "Динамо",
+            "city": "Москва"
+          }
+        },
+        "result": {
+          "time_seconds": 58.4,
+          "points": null,
+          "place": 1,
+          "judge": "Кузнецов Дмитрий Игоревич"
+        }
+      },
+      {
+        "id": 5,
+        "start_number": 22,
+        "participant": {
+          "id": 4,
+          "full_name": "Фёдорова Екатерина",
+          "category": "Юниоры",
+          "team": {
+            "name": "Волга",
+            "city": "Нижний Новгород"
+          }
+        },
+        "result": {
+          "time_seconds": 61.0,
+          "points": null,
+          "place": 2,
+          "judge": "Кузнецов Дмитрий Игоревич"
+        }
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Шахматный турнир",
+    "event_date": "2026-09-20",
+    "sport": {
+      "id": 3,
+      "name": "Шахматы"
+    },
+    "registrations": [
+      {
+        "id": 6,
+        "start_number": 31,
+        "participant": {
+          "id": 1,
+          "full_name": "Петров Алексей",
+          "category": "Взрослые",
+          "team": {
+            "name": "Волга",
+            "city": "Нижний Новгород"
+          }
+        },
+        "result": {
+          "time_seconds": null,
+          "points": 4.5,
+          "place": 2,
+          "judge": "Кузнецов Дмитрий Игоревич"
+        }
+      },
+      {
+        "id": 7,
+        "start_number": 32,
+        "participant": {
+          "id": 3,
+          "full_name": "Орлов Николай",
+          "category": "Взрослые",
+          "team": {
+            "name": "Звезда",
+            "city": "Казань"
+          }
+        },
+        "result": {
+          "time_seconds": null,
+          "points": 5.0,
+          "place": 1,
+          "judge": "Кузнецов Дмитрий Игоревич"
+        }
+      },
+      {
+        "id": 8,
+        "start_number": 33,
+        "participant": {
+          "id": 4,
+          "full_name": "Фёдорова Екатерина",
+          "category": "Юниоры",
+          "team": {
+            "name": "Волга",
+            "city": "Нижний Новгород"
+          }
+        },
+        "result": {
+          "time_seconds": null,
+          "points": 3.0,
+          "place": 3,
+          "judge": "Кузнецов Дмитрий Игоревич"
+        }
+      }
+    ]
+  }
+]

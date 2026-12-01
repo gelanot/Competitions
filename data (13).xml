@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<users>
+    <user>
+        <user_id>1</user_id>
+        <login>admin</login>
+        <user_role>
+            <user_role_id>1</user_role_id>
+            <name>Administrator</name>
+        </user_role>
+    </user>
+    <user>
+        <user_id>2</user_id>
+        <login>judge1</login>
+        <user_role>
+            <user_role_id>2</user_role_id>
+            <name>Judge</name>
+        </user_role>
+    </user>
+    <user>
+        <user_id>3</user_id>
+        <login>judge2</login>
+        <user_role>
+            <user_role_id>2</user_role_id>
+            <name>Judge</name>
+        </user_role>
+    </user>
+    <user>
+        <user_id>4</user_id>
+        <login>viewer1</login>
+        <user_role>
+            <user_role_id>3</user_role_id>
+            <name>Viewer</name>
+        </user_role>
+    </user>
+</users>

@@ -236,6 +236,14 @@ sqlite3 db/competitions.db "SELECT * FROM results;"
 - `competitions` → `registrations` (один ко многим) — список `registrations`;
 - `registrations` → `participants` → `teams`, `results` → `judges` — вложены в каждую регистрацию.
 
+### Выгрузка всех таблиц
+
+Дополнительно скрипт по схеме БД (`PRAGMA foreign_key_list`) выгружает **все 9 таблиц**
+в папки `out/<таблица>/data.json|csv|xml|yaml`. Внешние ключи автоматически заменяются
+вложенными объектами родительских записей (например, в `registrations` вложены
+`competition` с `sport` и `participant` с `team`). Столбцы с паролями (`password_hash`)
+не выгружаются.
+
 ### Запуск
 
 ```bash

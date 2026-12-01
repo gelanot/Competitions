@@ -1,0 +1,256 @@
+- result_id: 1
+  registration:
+    registration_id: 1
+    competition:
+      competition_id: 1
+      name: Кубок города по бегу
+      event_date: "2026-05-10"
+      sport:
+        sport_id: 1
+        name: Бег 100 м
+    participant:
+      participant_id: 1
+      full_name: Петров Алексей
+      category: Взрослые
+      team:
+        team_id: 1
+        name: Волга
+        city: Нижний Новгород
+    start_number: 11
+  judge:
+    judge_id: 1
+    full_name: Смирнова Анна Олеговна
+    specialization: Лёгкая атлетика
+    user:
+      user_id: 2
+      login: judge1
+      user_role:
+        user_role_id: 2
+        name: Judge
+  time_seconds: 12.8
+  points: null
+  place: 2
+- result_id: 2
+  registration:
+    registration_id: 2
+    competition:
+      competition_id: 1
+      name: Кубок города по бегу
+      event_date: "2026-05-10"
+      sport:
+        sport_id: 1
+        name: Бег 100 м
+    participant:
+      participant_id: 2
+      full_name: Сидорова Мария
+      category: Юниоры
+      team:
+        team_id: 2
+        name: Динамо
+        city: Москва
+    start_number: 12
+  judge:
+    judge_id: 1
+    full_name: Смирнова Анна Олеговна
+    specialization: Лёгкая атлетика
+    user:
+      user_id: 2
+      login: judge1
+      user_role:
+        user_role_id: 2
+        name: Judge
+  time_seconds: 12.3
+  points: null
+  place: 1
+- result_id: 3
+  registration:
+    registration_id: 3
+    competition:
+      competition_id: 1
+      name: Кубок города по бегу
+      event_date: "2026-05-10"
+      sport:
+        sport_id: 1
+        name: Бег 100 м
+    participant:
+      participant_id: 3
+      full_name: Орлов Николай
+      category: Взрослые
+      team:
+        team_id: 3
+        name: Звезда
+        city: Казань
+    start_number: 13
+  judge:
+    judge_id: 1
+    full_name: Смирнова Анна Олеговна
+    specialization: Лёгкая атлетика
+    user:
+      user_id: 2
+      login: judge1
+      user_role:
+        user_role_id: 2
+        name: Judge
+  time_seconds: 13.1
+  points: null
+  place: 3
+- result_id: 4
+  registration:
+    registration_id: 4
+    competition:
+      competition_id: 2
+      name: Открытое первенство по плаванию
+      event_date: "2026-06-15"
+      sport:
+        sport_id: 2
+        name: Плавание 100 м
+    participant:
+      participant_id: 2
+      full_name: Сидорова Мария
+      category: Юниоры
+      team:
+        team_id: 2
+        name: Динамо
+        city: Москва
+    start_number: 21
+  judge:
+    judge_id: 2
+    full_name: Кузнецов Дмитрий Игоревич
+    specialization: Плавание и шахматы
+    user:
+      user_id: 3
+      login: judge2
+      user_role:
+        user_role_id: 2
+        name: Judge
+  time_seconds: 58.4
+  points: null
+  place: 1
+- result_id: 5
+  registration:
+    registration_id: 5
+    competition:
+      competition_id: 2
+      name: Открытое первенство по плаванию
+      event_date: "2026-06-15"
+      sport:
+        sport_id: 2
+        name: Плавание 100 м
+    participant:
+      participant_id: 4
+      full_name: Фёдорова Екатерина
+      category: Юниоры
+      team:
+        team_id: 1
+        name: Волга
+        city: Нижний Новгород
+    start_number: 22
+  judge:
+    judge_id: 2
+    full_name: Кузнецов Дмитрий Игоревич
+    specialization: Плавание и шахматы
+    user:
+      user_id: 3
+      login: judge2
+      user_role:
+        user_role_id: 2
+        name: Judge
+  time_seconds: 61.0
+  points: null
+  place: 2
+- result_id: 6
+  registration:
+    registration_id: 6
+    competition:
+      competition_id: 3
+      name: Шахматный турнир
+      event_date: "2026-09-20"
+      sport:
+        sport_id: 3
+        name: Шахматы
+    participant:
+      participant_id: 1
+      full_name: Петров Алексей
+      category: Взрослые
+      team:
+        team_id: 1
+        name: Волга
+        city: Нижний Новгород
+    start_number: 31
+  judge:
+    judge_id: 2
+    full_name: Кузнецов Дмитрий Игоревич
+    specialization: Плавание и шахматы
+    user:
+      user_id: 3
+      login: judge2
+      user_role:
+        user_role_id: 2
+        name: Judge
+  time_seconds: null
+  points: 4.5
+  place: 2
+- result_id: 7
+  registration:
+    registration_id: 7
+    competition:
+      competition_id: 3
+      name: Шахматный турнир
+      event_date: "2026-09-20"
+      sport:
+        sport_id: 3
+        name: Шахматы
+    participant:
+      participant_id: 3
+      full_name: Орлов Николай
+      category: Взрослые
+      team:
+        team_id: 3
+        name: Звезда
+        city: Казань
+    start_number: 32
+  judge:
+    judge_id: 2
+    full_name: Кузнецов Дмитрий Игоревич
+    specialization: Плавание и шахматы
+    user:
+      user_id: 3
+      login: judge2
+      user_role:
+        user_role_id: 2
+        name: Judge
+  time_seconds: null
+  points: 5.0
+  place: 1
+- result_id: 8
+  registration:
+    registration_id: 8
+    competition:
+      competition_id: 3
+      name: Шахматный турнир
+      event_date: "2026-09-20"
+      sport:
+        sport_id: 3
+        name: Шахматы
+    participant:
+      participant_id: 4
+      full_name: Фёдорова Екатерина
+      category: Юниоры
+      team:
+        team_id: 1
+        name: Волга
+        city: Нижний Новгород
+    start_number: 33
+  judge:
+    judge_id: 2
+    full_name: Кузнецов Дмитрий Игоревич
+    specialization: Плавание и шахматы
+    user:
+      user_id: 3
+      login: judge2
+      user_role:
+        user_role_id: 2
+        name: Judge
+  time_seconds: null
+  points: 3.0
+  place: 3
