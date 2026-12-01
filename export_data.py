@@ -181,10 +181,11 @@ def build_xml(parent: ET.Element, key: str, value) -> None:
         elem.text = str(value)
 
 
-def to_xml(records: list[dict], path: Path) -> None:
-    root = ET.Element(ROOT_TAG)
+def to_xml(records: list[dict], path: Path,
+           root_tag: str = ROOT_TAG, item_tag: str = ITEM_TAG) -> None:
+    root = ET.Element(root_tag)
     for rec in records:
-        build_xml(root, ITEM_TAG, rec)
+        build_xml(root, item_tag, rec)
     ET.indent(root, space="    ")
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
@@ -239,6 +240,70 @@ def to_yaml(records: list[dict], path: Path) -> None:
         f.write("\n".join(yaml_lines(records)) + "\n")
 
 
+
+# ----------------------------------------------------------------------------
+# Автоматическая выгрузка ВСЕХ таблиц БД (структура определяется по схеме)
+# ----------------------------------------------------------------------------
+
+# Столбцы с такими фрагментами в имени не выгружаются (секретные данные)
+SENSITIVE = ("password",)
+
+
+def list_tables(conn: sqlite3.Connection) -> list[str]:
+    return [r[0] for r in conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' "
+        "AND name NOT LIKE 'sqlite_%' ORDER BY name")]
+
+
+def foreign_keys(conn: sqlite3.Connection, table: str) -> dict[str, tuple[str, str]]:
+    """{столбец: (родительская таблица, столбец родителя)} по PRAGMA foreign_key_list."""
+    return {r[3]: (r[2], r[4]) for r in conn.execute(f"PRAGMA foreign_key_list({table})")}
+
+
+def fetch_table(conn: sqlite3.Connection, table: str, where: tuple | None = None,
+                visited: tuple = ()) -> list[dict]:
+    """Строки таблицы (все или по условию where=(столбец, значение)).
+
+    Внешние ключи заменяются вложенными объектами родительских записей.
+    """
+    sql, params = f"SELECT * FROM {table}", ()
+    if where:
+        sql, params = f"{sql} WHERE {where[0]} = ?", (where[1],)
+    cur = conn.execute(sql, params)
+    columns = [d[0] for d in cur.description]
+    fks = foreign_keys(conn, table)
+    rows = []
+    for values in cur.fetchall():
+        rec: dict = {}
+        for col, val in zip(columns, values):
+            if any(w in col.lower() for w in SENSITIVE):
+                continue
+            if col in fks and val is not None and table not in visited:
+                parent_table, parent_col = fks[col]
+                parents = fetch_table(conn, parent_table, (parent_col, val), visited + (table,))
+                if parents:
+                    key = col[:-3] if col.endswith("_id") else col
+                    rec[key] = parents[0]
+                    continue
+            rec[col] = val
+        rows.append(rec)
+    return rows
+
+
+def export_all_tables(conn: sqlite3.Connection) -> list[str]:
+    """Для каждой таблицы создаёт out/<таблица>/data.json|csv|xml|yaml."""
+    exported = []
+    for table in list_tables(conn):
+        records = fetch_table(conn, table)
+        folder = OUT_DIR / table
+        folder.mkdir(parents=True, exist_ok=True)
+        to_json(records, folder / "data.json")
+        to_csv(records, folder / "data.csv")
+        to_xml(records, folder / "data.xml", table, singular(table))
+        to_yaml(records, folder / "data.yaml")
+        exported.append(f"{table} ({len(records)})")
+    return exported
+
 # ----------------------------------------------------------------------------
 
 def main() -> None:
@@ -250,6 +315,7 @@ def main() -> None:
     conn = sqlite3.connect(DB_PATH)
     try:
         records = load_data(conn)
+        tables = export_all_tables(conn)
     finally:
         conn.close()
 
@@ -261,6 +327,7 @@ def main() -> None:
     print(f"Записей выгружено: {len(records)}")
     for name in ("data.json", "data.csv", "data.xml", "data.yaml"):
         print(f"  out/{name}")
+    print("Все таблицы БД (out/<таблица>/data.*): " + ", ".join(tables))
 
 
 if __name__ == "__main__":
