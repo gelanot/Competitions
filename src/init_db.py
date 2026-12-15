@@ -1,25 +1,38 @@
-"""Создаёт базу данных SQLite из schema.sql и выводит содержимое таблиц."""
+"""Создаёт базу данных SQLite из src/schema.sql и выводит таблицы."""
 import sqlite3
-from pathlib import Path
 
-BASE = Path(__file__).parent
-DB_PATH = BASE / "competitions.db"
-SCHEMA_PATH = BASE / "schema.sql"
+from db.database import DB_PATH, SCHEMA_PATH
 
 
 def init_db() -> sqlite3.Connection:
+    """Создаёт/инициализирует БД по схеме, расположенной рядом с этим модулем."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if not SCHEMA_PATH.is_file():
+        raise FileNotFoundError(f"Не найден файл схемы базы данных: {SCHEMA_PATH}")
+
     conn = sqlite3.connect(DB_PATH)
     conn.execute("PRAGMA foreign_keys = ON")
-    conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
-    conn.commit()
+    try:
+        conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        conn.commit()
+    except Exception:
+        conn.close()
+        raise
     return conn
 
 
 if __name__ == "__main__":
     conn = init_db()
-    tables = [r[0] for r in conn.execute(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
-    for t in tables:
-        count = conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
-        print(f"{t}: {count} записей")
-    conn.close()
+    try:
+        tables = [
+            row[0]
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master "
+                "WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+            )
+        ]
+        for table in tables:
+            count = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+            print(f"{table}: {count} записей")
+    finally:
+        conn.close()

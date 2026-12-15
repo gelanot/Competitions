@@ -24,7 +24,7 @@ from pathlib import Path
 
 from init_db import DB_PATH, init_db
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "out"
 
 # ----------------------------------------------------------------------------
@@ -307,7 +307,7 @@ def export_all_tables(conn: sqlite3.Connection) -> list[str]:
 # ----------------------------------------------------------------------------
 
 def main() -> None:
-    OUT_DIR.mkdir(exist_ok=True)                 # папка out создаётся автоматически
+    OUT_DIR.mkdir(parents=True, exist_ok=True)   # папка src/out создаётся автоматически
 
     if not DB_PATH.exists():                     # БД ещё нет - создаём из schema.sql
         init_db().close()

@@ -3,13 +3,15 @@ import os
 import sqlite3
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-# Используем ту же БД, что и предыдущие лабораторные работы.
-DB_PATH = BASE_DIR / "competitions.db"
-SCHEMA_PATH = BASE_DIR / "schema.sql"
+# Все пути привязаны к расположению проекта, а не к текущей рабочей папке.
+# database.py находится в src/db/, поэтому SRC_DIR указывает на src/.
+SRC_DIR = Path(__file__).resolve().parents[1]
+DB_PATH = SRC_DIR / "competitions.db"
+SCHEMA_PATH = SRC_DIR / "schema.sql"
 
 
 def get_connection():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -32,7 +34,9 @@ def initialize_database():
         ).fetchone()
         if not table:
             if not SCHEMA_PATH.exists():
-                raise FileNotFoundError("Не найден schema.sql")
+                raise FileNotFoundError(
+                    f"Не найден файл схемы базы данных: {SCHEMA_PATH}"
+                )
             conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
         # Гарантируем наличие стандартных ролей и видов спорта.
@@ -41,10 +45,12 @@ def initialize_database():
         for sport in ("Бег 100 м", "Плавание 100 м", "Шахматы"):
             conn.execute("INSERT OR IGNORE INTO sports(name) VALUES (?)", (sport,))
 
-        roles = {r["name"]: r["user_role_id"] for r in
-                 conn.execute("SELECT user_role_id, name FROM user_roles")}
-        # Учётки из демонстрационного schema.sql содержат заглушки hash_*.
-        # Меняем только эти заглушки, не затрагивая настоящие хеши пользователей.
+        roles = {
+            r["name"]: r["user_role_id"]
+            for r in conn.execute("SELECT user_role_id, name FROM user_roles")
+        }
+
+        # Меняем только демонстрационные заглушки, не затрагивая настоящие хеши.
         demo_passwords = {
             "admin": ("admin123", "Administrator"),
             "judge1": ("judge123", "Judge"),
@@ -58,14 +64,16 @@ def initialize_database():
             if row and str(row["password_hash"]).startswith("hash_"):
                 conn.execute(
                     "UPDATE users SET password_hash=?, user_role=? WHERE user_id=?",
-                    (_password_hash(password), roles[role_name], row["user_id"])
+                    (_password_hash(password), roles[role_name], row["user_id"]),
                 )
 
-        admin = conn.execute("SELECT user_id FROM users WHERE login='admin'").fetchone()
+        admin = conn.execute(
+            "SELECT user_id FROM users WHERE login='admin'"
+        ).fetchone()
         if not admin:
             conn.execute(
                 "INSERT INTO users(login, password_hash, user_role) VALUES (?, ?, ?)",
-                ("admin", _password_hash("admin123"), roles["Administrator"])
+                ("admin", _password_hash("admin123"), roles["Administrator"]),
             )
         conn.commit()
     finally:
